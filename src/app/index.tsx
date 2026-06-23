@@ -5,13 +5,15 @@ export default function Home() {
   return (
     <View style={styles.container}>
       <Text style={styles.intro}>
-        Open the editor modal. The auto-grow input (scrollEnabled=false) is preloaded with a message
-        template whose placeholders are mention links.
+        Android: the auto-grow input (scrollEnabled=false) reports a height that is too tall on first
+        render. To reproduce:
       </Text>
       <Text style={styles.intro}>
-        On Android the input opens TALLER than its rendered text (empty space below the last line).
-        Tap into it and type one character: it snaps to the correct height. iOS is correct from the
-        start.
+        1. Tap "Open editor".{"\n"}
+        2. Scroll to the bottom of the message.{"\n"}
+        3. Notice the extra empty space below the last line.{"\n"}
+        4. Tap the text and type a space (or any character): the input recalculates and snaps to the
+        correct height.
       </Text>
       <Pressable style={styles.button} onPress={() => router.push("/editor")}>
         <Text style={styles.buttonText}>Open editor</Text>

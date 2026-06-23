@@ -38,22 +38,22 @@ This is a native module, so a dev build is required (`expo run:*`). Expo Go will
 ## Steps to reproduce (Android)
 
 1. On **Home**, tap **Open editor**.
-2. The editor opens with the template already loaded.
-3. **Bug:** the input is taller than its rendered text — there is empty space below the last line
-   (the input box / scroll content extends past the text).
-4. Tap into the input and type one character.
-5. The input snaps to the correct (shorter) height.
+2. Scroll to the bottom of the message.
+3. **Bug:** there is extra empty space below the last line (the input is taller than its rendered
+   text, so the scroll content extends past the text).
+4. Tap the text and type a space (or any character).
+5. The input recalculates and snaps to the correct (shorter) height; the extra space disappears.
 
-On iOS the height is correct at step 2 and does not change at step 4.
+On iOS the height is correct from the start and does not change on the first keystroke.
 
 ## Notes
 
 - The bug only shows inside a `ScrollView`: there the child is measured with `UNDEFINED` height
   (its raw auto-grow height), so the over-estimate is visible. Outside a `ScrollView` an `AT_MOST`
   clamp hides it.
-- This MRE intentionally does **not** use `autoFocus`, to isolate the measurement bug. (`autoFocus`
-  on Android has a separate keyboard-timing quirk inside modals that is unrelated to PR #422.)
-- The more/longer the hidden URLs in `defaultValue`, the larger the over-estimate.
+- The `defaultValue` is a long message so it overflows the viewport and runs under the keyboard;
+  scroll to the bottom to see the extra space past the last line. The more/longer the hidden URLs,
+  the larger the over-estimate.
 
 ## Root cause and fix
 
